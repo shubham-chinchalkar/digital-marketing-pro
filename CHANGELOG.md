@@ -8,6 +8,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This pr
 
 ## [Unreleased]
 
+- Model registry (read from OpenAI's deprecations and models pages on 2026-12-15): gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro passed their 2026-12-11 shutdown and are marked retired; replacements now follow OpenAI's page (gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna); gpt-6.2-sol added; the OpenAI deprecations record was re-read. This clears the weekly dated-check failure.
+
 Review, fixes and hardening for this fork:
 
 - **`budget-optimizer.py` now maximises what it reports.** The allocation was proportional to ROAS, which is not the optimum of its own square-root diminishing-returns model (that optimum is proportional to revenue² / spend, with `--min-spend` handled by water-filling) and the greedy refinement its docstring promised did not exist. On the sample channels this lifts projected revenue from $33,660 to $34,271. The output adds `warnings` (a channel pushed past 3x its observed spend) and `model_note`; the "ROAS is below optimal" wording was wrong under diminishing returns and is replaced.
