@@ -1,8 +1,8 @@
 {
   "$comment": "Canonical model registry for the shubham-chinchalkar marketing-plugin suite (DMP / ContentForge / SocialForge). Update this file then run scripts/sync_model_registry.sh to distribute: each sibling copy is this file minus the DMP-only families listed in scripts/registry_mirror.py. The resolver consults this registry to map human-readable aliases to concrete model IDs and to warn when a deprecated model is being used. See refresh_models.py to poll provider APIs for drift.",
   "schema_version": "1.0",
-  "last_updated": "2026-12-15",
-  "last_updated_by": "OpenAI deprecations and models pages read 2026-12-15: gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro shut down 2026-12-11 and marked retired; replacements repointed to gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna; gpt-6.2-sol added. Anthropic models overview and model deprecations read 2026-12-01: Claude Fable 5.2 and Mythos 5.2 added (launched 2026-11-09), Fable 5.1 no longer current. Earlier the same day: vendor pages read 2026-12-01 (Anthropic model deprecations, OpenAI deprecations and models, Vertex AI model versions): Sonnet 4.5 retired, Opus 4.5 deprecated (retires 2027-01-22), Haiku 4.5 re-checked, Veo 3.1 retirement moved to 2027-05-04 or later, gpt-image-1.5 and gpt-image-1-mini retired, gpt-image-2 deprecated, the gpt-image-2.6 pair added (DMP 3.43.0)",
+  "last_updated": "2026-12-22",
+  "last_updated_by": "Dropped imagen-4 (retired 2026-08-17, past the 120-day drop window) from the weekly dated check, 2026-12-22. Earlier: OpenAI deprecations and models pages read 2026-12-15: gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro shut down 2026-12-11 and marked retired; replacements repointed to gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna; gpt-6.2-sol added. Anthropic models overview and model deprecations read 2026-12-01: Claude Fable 5.2 and Mythos 5.2 added (launched 2026-11-09), Fable 5.1 no longer current. Earlier the same day: vendor pages read 2026-12-01 (Anthropic model deprecations, OpenAI deprecations and models, Vertex AI model versions): Sonnet 4.5 retired, Opus 4.5 deprecated (retires 2027-01-22), Haiku 4.5 re-checked, Veo 3.1 retirement moved to 2027-05-04 or later, gpt-image-1.5 and gpt-image-1-mini retired, gpt-image-2 deprecated, the gpt-image-2.6 pair added (DMP 3.43.0)",
   "next_review_due": "2027-01-15",
   "stewardship_policy": "Re-validate at least quarterly OR whenever a script call returns a 404 / deprecation warning. Frontier model landscape shifts every ~6 weeks; treat any entry older than 3 months as suspect. Verify the next time `refresh_models.py` reports drift, or before any new feature ship.",
   "param_compatibility_notes": {
@@ -557,17 +557,6 @@
       "released": "2025-07-22",
       "replacement_id": "gemini-3.5-flash-lite",
       "notes": "Not deprecated. Since 2026-09-18 access is limited to projects that used the 2.5 models before; served 'until further notice', no shutdown date announced (Gemini API deprecations, read 2026-10-27). The 2026-10-16 shutdown recorded on 2026-10-04 is not on the page. For new work use gemini-3.5-flash-lite or gemini-3.8-flash."
-    },
-    {
-      "id": "imagen-4",
-      "vendor": "google",
-      "family": "imagen",
-      "display_name": "Imagen 4",
-      "status": "retired",
-      "deprecation_date": "2026-06-15",
-      "replacement_id": "gemini-nano-banana-2.1",
-      "notes": "All Imagen 4.0 models shut down 2026-08-17. Source: https://ai.google.dev/gemini-api/docs/deprecations",
-      "shutdown_date": "2026-08-17"
     },
     {
       "id": "veo-3.1-generate-preview",
